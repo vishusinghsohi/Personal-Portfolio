@@ -119,7 +119,7 @@ export const About = () => {
             >
               <p>
                 I'm Vishu Sohi, a Computer Science student
-                at the University of Lethbridge with
+                at the Acadia University with
                 a strong interest in software development,
                 data analytics, and machine learning.
                 I enjoy understanding how technology works
