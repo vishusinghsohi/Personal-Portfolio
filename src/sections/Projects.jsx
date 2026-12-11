@@ -6,7 +6,10 @@ import {
   ShieldCheck,
   ShoppingBag,
   ExternalLink,
-  ImageOff,
+  Headset,
+  BriefcaseBusiness,
+  Database,
+  Workflow,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { NextSectionArrow } from "@/sections/Hero";
@@ -16,6 +19,125 @@ import { NextSectionArrow } from "@/sections/Hero";
 // ========================================
 
 const projects = [
+  {
+    "id": 4,
+    "title": "SupportIQ — AI-assisted Customer Support",
+    "category": "Full-Stack AI & Cloud",
+    "icon": Headset,
+    "image": "/projects/supportiq.png",
+    "description": "Built a cloud-hosted support platform with ticket triage, SLA tracking, semantic knowledge retrieval, and staff-approved response drafts. Advisory AI supports human decisions rather than automatically escalating or publishing replies.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+      "Docker",
+      "Azure"
+    ],
+    "metrics": [
+      {
+        "value": "58",
+        "label": "Backend Tests Passed (Original)"
+      },
+      {
+        "value": "323 ms",
+        "label": "Hosted p95 (Test)"
+      }
+    ],
+    "github": "https://github.com/vishusinghsohi/SupportIQ-Portfolio",
+    "live": "https://supportiq-edu-pelqmjdk.northcentralus.cloudapp.azure.com/",
+    "liveNote": "Educational hosting through Jan 5, 2027; use fictional tickets only."
+  },
+  {
+    "id": 5,
+    "title": "CareerMatch — Explainable Job Matching",
+    "category": "Software Engineering",
+    "icon": BriefcaseBusiness,
+    "image": "/projects/careermatch.webp",
+    "description": "Co-developed a native desktop application that compares candidate skills, experience and education, explains compatibility scores, identifies gaps, and ranks jobs or candidates using interchangeable scoring strategies.",
+    "tags": [
+      "C++17",
+      "Qt 6",
+      "SQLite",
+      "CMake",
+      "OOP",
+      "Design Patterns"
+    ],
+    "metrics": [
+      {
+        "value": "59/59",
+        "label": "Core Checks Passed"
+      },
+      {
+        "value": "2",
+        "label": "Scoring Strategies"
+      }
+    ],
+    "github": "https://github.com/vishusinghsohi/CareerMatch",
+    "live": ""
+  },
+  {
+    "id": 6,
+    "title": "NYC Taxi Demand Intelligence",
+    "category": "Data Engineering & BI",
+    "icon": Database,
+    "image": "",
+    "description": "Built a monthly batch data platform for NYC Yellow Taxi records using a Bronze/Silver/Gold architecture. Reconciled two months of trip data in BigQuery, modeled analytics-ready tables with dbt, and created a five-page Power BI report definition.",
+    "tags": [
+      "Python",
+      "PySpark",
+      "Docker",
+      "GCS",
+      "BigQuery",
+      "dbt",
+      "Airflow",
+      "Power BI"
+    ],
+    "metrics": [
+      {
+        "value": "5.97M",
+        "label": "Source Records Reconciled"
+      },
+      {
+        "value": "40",
+        "label": "Regression Tests Passed"
+      }
+    ],
+    "github": "",
+    "live": "",
+    "privateRepo": true
+  },
+  {
+    "id": 7,
+    "title": "Shopping Sessions — Performance Engineering",
+    "category": "Data & Systems Engineering",
+    "icon": Workflow,
+    "image": "",
+    "description": "Developed and optimized a competition data-processing engine for event deduplication, identity resolution, sessionization and campaign attribution. Used parallel sharding, C++23 and native Parquet output with correctness checks against competition fixtures.",
+    "tags": [
+      "C++23",
+      "Rust",
+      "Apache Arrow",
+      "Parquet",
+      "Docker",
+      "CMake",
+      "Parallel Processing"
+    ],
+    "metrics": [
+      {
+        "value": "6M",
+        "label": "Events (Local Benchmark)"
+      },
+      {
+        "value": "36",
+        "label": "Official Fixtures Passed"
+      }
+    ],
+    "github": "https://github.com/vishusinghsohi/shopping-sessions-optimized",
+    "live": ""
+  },
   {
     id: 1,
     title: "Halifax Weather Intelligence",
@@ -269,6 +391,7 @@ const ProjectCard = ({ project }) => {
         <div className="mt-auto flex flex-wrap gap-3">
 
           {/* GITHUB BUTTON */}
+          {project.github ? (
           <a
             href={project.github}
             target="_blank"
@@ -301,6 +424,12 @@ const ProjectCard = ({ project }) => {
             />
           </a>
 
+          ) : project.privateRepo ? (
+            <span className="flex-1 rounded-xl border border-white/10 px-4 py-3 text-center text-sm text-white/60">
+              Private repository
+            </span>
+          ) : null}
+
           {/* LIVE DEMO BUTTON */}
           {project.live && (
             <a
@@ -327,6 +456,9 @@ const ProjectCard = ({ project }) => {
             </a>
           )}
         </div>
+        {project.liveNote && (
+          <p className="mt-3 text-xs leading-relaxed text-white/55">{project.liveNote}</p>
+        )}
       </div>
     </article>
   );
@@ -402,14 +534,14 @@ export const Projects = () => {
               sm:text-base
             "
           >
-            Explore my projects in data engineering,
-            machine learning, and business intelligence.
-            From automated cloud pipelines to predictive
-            applications and interactive analytics dashboards.
+            Explore my projects in software engineering, applied AI,
+            data engineering, and business intelligence.
+            From cloud-hosted applications and optimized data pipelines
+            to explainable matching and interactive analytics.
           </p>
         </div>
 
-        {/* THREE PROJECTS GRID */}
+        {/* FEATURED PROJECTS GRID */}
         <div
           className="
             grid grid-cols-1 gap-6
