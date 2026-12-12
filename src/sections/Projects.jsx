@@ -141,12 +141,14 @@ const projects = [
   {
     id: 1,
     title: "Halifax Weather Intelligence",
-    category: "Data Engineering",
+    category: "Data Engineering & BI",
     icon: CloudSun,
-    image: "/projects/weather.png",
+    image: "https://raw.githubusercontent.com/vishusinghsohi/weather-pipeline/3b42c4f41246148485b74c1de93c643a834d72e3/powerbi/screenshots/dashboard_overview.png",
+    dashboardPreview: true,
+    dashboard: "https://github.com/vishusinghsohi/weather-pipeline/tree/main/powerbi",
 
     description:
-      "Built an automated ELT pipeline that extracts Halifax weather forecasts through a REST API, loads data into Google BigQuery, and transforms it with dbt. Automated ingestion and data-quality tests using GitHub Actions.",
+      "Built an automated ELT pipeline for Halifax weather forecasts using Open-Meteo, Python, dlt, BigQuery and dbt. Scheduled daily ingestion and data-quality tests with GitHub Actions, and built a two-page Power BI dashboard using BigQuery DirectQuery.",
 
     tags: [
       "Python",
@@ -156,12 +158,13 @@ const projects = [
       "dbt Core",
       "SQL",
       "GitHub Actions",
-      "Looker Studio",
+      "Power BI",
     ],
 
     metrics: [
       { value: "7-Day", label: "Forecast" },
-      { value: "Auto", label: "Pipeline" },
+      { value: "Daily", label: "Automated ELT" },
+      { value: "2", label: "Report Pages" },
     ],
 
     github: "https://github.com/vishusinghsohi/weather-pipeline",
@@ -202,10 +205,12 @@ const projects = [
     title: "Customer Shopping Behavior Analysis",
     category: "Data Analytics & BI",
     icon: ShoppingBag,
-    image: "/projects/customer-shopping.png",
+    image: "/projects/customer-shopping.webp",
+    dashboardPreview: true,
+    dashboard: "https://github.com/vishusinghsohi/customer_behavior_analysis/blob/main/Customer_Behavior_Dashboard.pbix",
 
     description:
-      "Analyzed 3,900 customer purchase records using Python and PostgreSQL. Cleaned missing data, explored customer spending and product trends, and developed an interactive Power BI dashboard to support retail marketing decisions.",
+      "Analyzed 3,900 customer purchases with Python, Pandas and PostgreSQL. Built an interactive Power BI dashboard to explore revenue, sales, customer subscriptions and age groups, supporting retail marketing and product decisions.",
 
     tags: [
       "Python",
@@ -216,8 +221,9 @@ const projects = [
     ],
 
     metrics: [
-      { value: "3,900", label: "Records" },
-      { value: "37", label: "Ratings Imputed" },
+      { value: "3,900", label: "Customers" },
+      { value: "$59.76", label: "Avg. Purchase" },
+      { value: "3.75", label: "Avg. Rating" },
     ],
 
     github: "https://github.com/vishusinghsohi/customer_behavior_analysis",
@@ -261,11 +267,7 @@ const ProjectCard = ({ project }) => {
             alt={`${project.title} preview`}
             loading="lazy"
             onError={() => setImageError(true)}
-            className="
-              h-full w-full object-cover
-              transition-transform duration-700
-              group-hover:scale-105
-            "
+            className={`h-full w-full ${project.dashboardPreview ? "object-contain" : "object-cover group-hover:scale-105"} transition-transform duration-700`}
           />
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-4">
@@ -288,16 +290,16 @@ const ProjectCard = ({ project }) => {
         )}
 
         {/* IMAGE OVERLAY */}
-        <div
+        {!project.dashboardPreview && <div
           className="
             pointer-events-none absolute inset-0
             bg-gradient-to-t from-[#07191D]/80
             via-transparent to-transparent
           "
-        />
+        />}
 
         {/* CATEGORY BADGE */}
-        <div
+        {!project.dashboardPreview && <div
           className="
             absolute left-4 top-4
             rounded-full border border-[#20B2A6]/30
@@ -307,10 +309,10 @@ const ProjectCard = ({ project }) => {
           "
         >
           {project.category}
-        </div>
+        </div>}
 
         {/* HOVER ICON */}
-        <div
+        {!project.dashboardPreview && <div
           className="
             absolute bottom-4 right-4
             rounded-full border border-white/20
@@ -322,13 +324,14 @@ const ProjectCard = ({ project }) => {
           "
         >
           <ArrowUpRight className="h-5 w-5" />
-        </div>
+        </div>}
       </div>
 
       {/* CARD CONTENT */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
 
         {/* PROJECT TITLE */}
+        {project.dashboardPreview && <span className="mb-2 text-xs font-medium text-[#20B2A6]">{project.category}</span>}
         <h3
           className="
             mb-3 text-xl font-bold text-white
@@ -429,6 +432,13 @@ const ProjectCard = ({ project }) => {
               Private repository
             </span>
           ) : null}
+
+          {project.dashboard && (
+            <a href={project.dashboard} target="_blank" rel="noopener noreferrer" className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#20B2A6]/40 px-4 py-3 text-sm font-semibold text-white hover:bg-[#20B2A6]/20 focus-visible:outline-2 focus-visible:outline-[#20B2A6]">
+              <ExternalLink className="h-4 w-4 text-[#20B2A6]" />
+              Power BI Report
+            </a>
+          )}
 
           {/* LIVE DEMO BUTTON */}
           {project.live && (
