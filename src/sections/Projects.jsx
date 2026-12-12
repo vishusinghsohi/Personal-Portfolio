@@ -83,8 +83,8 @@ const projects = [
     "title": "NYC Taxi Demand Intelligence",
     "category": "Data Engineering & BI",
     "icon": Database,
-    "image": "",
-    "description": "Built a monthly batch data platform for NYC Yellow Taxi records using a Bronze/Silver/Gold architecture. Reconciled two months of trip data in BigQuery, modeled analytics-ready tables with dbt, and created a five-page Power BI report definition.",
+    "image": "/projects/nyc-taxi.webp",
+    "description": "Built a monthly batch data platform for NYC Yellow Taxi records using a Bronze/Silver/Gold architecture. Reconciled two months of trip data in BigQuery, modeled analytics-ready tables with dbt, and created a five-page Power BI dashboard.",
     "tags": [
       "Python",
       "PySpark",
