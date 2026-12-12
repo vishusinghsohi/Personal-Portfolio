@@ -183,46 +183,71 @@
   }
 }
 
-/* Smooth scrolling between portfolio sections */
+/* Portfolio navigation: section starts align with the viewport.
+   Each section already reserves space for the fixed navbar on mobile. */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 0;
 }
 
 body {
   overflow-x: hidden;
 }
 
-/* Allow sections to fill the screen without clipping content */
 main > section[id] {
   min-height: 100svh;
-  scroll-margin-top: 80px;
+  scroll-margin-top: 0;
+  box-sizing: border-box;
 }
 
-/* Accessibility: respect reduced-motion preferences */
+/* Full-screen desktop panels. Long content stays accessible inside
+   the panel, while the next-section arrow/footer remains visible. */
+@media (min-width: 1024px) and (min-height: 600px) {
+  main > section[id] {
+    height: 100svh;
+    min-height: 100svh;
+    padding-top: 80px;
+  }
+
+  main > section[id] > .flex-1 {
+    flex: 1 1 0%;
+    min-height: 0;
+    padding-top: clamp(12px, 2vh, 24px);
+    padding-bottom: 12px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #20b2a688 transparent;
+    scrollbar-gutter: stable;
+  }
+
+  #home > .flex-1 {
+    justify-content: safe center;
+  }
+
+  #about > .flex-1 {
+    align-items: safe center;
+  }
+
+  main > section[id] > .z-20,
+  #contact > footer {
+    flex-shrink: 0;
+    padding-top: 8px;
+    padding-bottom: 12px;
+  }
+
+  #projects > .flex-1 > div:first-child,
+  #experience > .flex-1 > div:first-child,
+  #contact > .flex-1 > div:first-child {
+    margin-bottom: clamp(16px, 3vh, 28px);
+  }
+}
+
+/* Small screens and short windows retain natural document scrolling. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
-
-
-/* ==========================================
-   PORTFOLIO - SMOOTH SCROLLING
-========================================== */
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-}
-
-body {
-  overflow-x: hidden;
-}
-
-main > section[id] {
-  min-height: 100svh;
-  scroll-margin-top: 80px;
 }
 
 /* ==========================================
