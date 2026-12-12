@@ -176,7 +176,8 @@ const projects = [
     title: "Fraud Detection",
     category: "Machine Learning",
     icon: ShieldCheck,
-    image: "/projects/fraud.png",
+    image: "https://raw.githubusercontent.com/vishusinghsohi/Fraud_Detection/91d4a28b734bef961a06875b4c6413ae4dd76876/Screenshot%202026-12-11%20222425.png",
+    dashboardPreview: true,
 
     description:
       "Developed a fraud detection application using Python, scikit-learn, and Streamlit. Analyzed 6.36 million transactions and trained a class-weighted Logistic Regression model, achieving approximately 95% fraud recall with 2% precision, highlighting the false-positive trade-off.",
