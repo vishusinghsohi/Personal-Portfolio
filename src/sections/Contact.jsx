@@ -231,12 +231,11 @@ export const Contact = () => {
               sm:text-base
             "
           >
-            I'm open to internship and co-op opportunities
-            in software development, data analytics,
-            data engineering, and related technology fields.
-            Whether you have an opportunity, a project idea,
-            or simply want to connect, I'd be glad to hear
-            from you.
+            I'm exploring Summer 2027 internships and co-ops across
+            Canada in software engineering, data and AI, business
+            technology, cloud computing, cybersecurity, networking,
+            and IT. Whether you have an opportunity, a project idea,
+            or simply want to connect, I'd be glad to hear from you.
           </p>
         </div>
 
@@ -677,19 +676,28 @@ export const Contact = () => {
                 </div>
 
                 <p className="text-sm leading-relaxed text-white/65">
-                  Currently exploring internship and co-op
-                  opportunities where I can contribute my
-                  technical skills, collaborate with talented
-                  teams, and continue growing as a
-                  technology professional.
+                  Seeking Summer 2027 internship and co-op opportunities
+                  across Canada where I can apply my hands-on project
+                  experience, analytical skills, and networking knowledge
+                  while continuing to grow as a technology professional.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-2">
                   {[
-                    "Software Development",
+                    "Software Engineering",
+                    "Full-Stack Development",
+                    "Backend Development",
                     "Data Analytics",
+                    "Business Intelligence",
                     "Data Engineering",
-                    "Machine Learning",
+                    "Data Science",
+                    "AI & Machine Learning",
+                    "Business Analysis",
+                    "Business Technology Consulting",
+                    "Cloud Computing & DevOps",
+                    "Cybersecurity",
+                    "Network Engineering",
+                    "IT & Technical Support",
                   ].map((interest) => (
                     <span
                       key={interest}
