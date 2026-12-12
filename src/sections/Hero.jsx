@@ -17,28 +17,15 @@ const PROFILE_IMAGE = "/profile-photo.jpg";
 const RESUME_PATH = "/Vishu_Sohi_Resume.pdf";
 
 // ======================================
-// SKILLS
+// RECRUITER SNAPSHOT
 // ======================================
 
-const skills = [
-  "Python",
-  "SQL",
-  "React",
-  "JavaScript",
-  "TypeScript",
-  "PostgreSQL",
-  "Power BI",
-  "Machine Learning",
-  "Pandas",
-  "Scikit-learn",
-  "Docker",
-  "Git",
-  "GitHub",
-  "Data Analytics",
-  "Tailwind CSS",
-  "Snowflake",
-  "DBT",
-  "Cloud Computing"
+const coreSkills = ["Python", "SQL", "C++", "React", "FastAPI", "BigQuery", "Power BI", "Docker"];
+
+const projectHighlights = [
+  { value: "5.97M", title: "Taxi records reconciled", detail: "NYC Taxi · Data engineering" },
+  { value: "6.36M", title: "Transactions analyzed", detail: "Fraud Detection · Machine learning" },
+  { value: "SupportIQ", title: "Cloud-hosted AI application", detail: "Full-stack development · Azure" },
 ];
 
 // ======================================
@@ -160,103 +147,20 @@ export const NextSectionArrow = ({
 };
 
 // ======================================
-// SKILLS MARQUEE
+// PROJECT EVIDENCE
 // ======================================
 
-const SkillsMarquee = () => {
-  return (
-    <div className="mt-8 w-full lg:mt-10">
-      <p className="mb-4 text-center text-xs font-medium text-white/65 sm:text-sm">
-        Technologies I work with
-      </p>
-
-      <div
-        className="
-          skills-marquee
-          relative w-full overflow-hidden
-          py-2
-        "
-        aria-label="Technologies I work with"
-      >
-        {/* Left Gradient */}
-        <div
-          className="
-            pointer-events-none
-            absolute inset-y-0 left-0 z-10
-            w-10 bg-gradient-to-r
-            from-background to-transparent
-            sm:w-24
-          "
-        />
-
-        {/* Right Gradient */}
-        <div
-          className="
-            pointer-events-none
-            absolute inset-y-0 right-0 z-10
-            w-10 bg-gradient-to-l
-            from-background to-transparent
-            sm:w-24
-          "
-        />
-
-        {/* Animated Track */}
-        <div className="skills-marquee-track flex w-max items-center">
-
-          {/* First Group */}
-          <div className="flex shrink-0 items-center">
-            {skills.map((skill) => (
-              <div
-                key={`first-${skill}`}
-                className="group shrink-0 px-6 py-3 sm:px-9"
-              >
-                <span
-                  className="
-                    whitespace-nowrap
-                    text-base font-semibold
-                    text-white/65
-                    transition-colors duration-300
-                    group-hover:text-[#20B2A6]
-                    sm:text-lg xl:text-xl
-                  "
-                >
-                  {skill}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* Second Group - Seamless Loop */}
-          <div
-            className="flex shrink-0 items-center"
-            aria-hidden="true"
-          >
-            {skills.map((skill) => (
-              <div
-                key={`second-${skill}`}
-                className="group shrink-0 px-6 py-3 sm:px-9"
-              >
-                <span
-                  className="
-                    whitespace-nowrap
-                    text-base font-semibold
-                    text-white/65
-                    transition-colors duration-300
-                    group-hover:text-[#20B2A6]
-                    sm:text-lg xl:text-xl
-                  "
-                >
-                  {skill}
-                </span>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </div>
-    </div>
-  );
-};
+const ProjectHighlights = () => (
+  <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3 lg:mt-4" aria-label="Selected project results">
+    {projectHighlights.map((item) => (
+      <a key={item.value} href="#projects" className="group rounded-xl border border-white/10 bg-[#0D2225]/65 px-4 py-3 transition-colors hover:border-[#20B2A6]/60 focus-visible:outline-2 focus-visible:outline-[#20B2A6]">
+        <p className="text-xl font-bold tracking-tight text-[#20B2A6] sm:text-2xl">{item.value}</p>
+        <p className="mt-0.5 text-sm font-medium text-white/90">{item.title}</p>
+        <p className="mt-1 text-xs text-white/60">{item.detail}</p>
+      </a>
+    ))}
+  </div>
+);
 
 // ======================================
 // HERO COMPONENT
@@ -384,15 +288,15 @@ export const Hero = () => {
         <div
           className="
             grid grid-cols-1 items-center
-            gap-10
-            lg:grid-cols-2 lg:gap-8
+            gap-7
+            lg:grid-cols-[1.35fr_1fr] lg:gap-10
           "
         >
           {/* ======================================
               LEFT COLUMN
           ====================================== */}
 
-          <div className="min-w-0 space-y-5 lg:space-y-6">
+          <div className="min-w-0 space-y-3 lg:space-y-4">
 
             {/* Status Badge */}
             <div className="animate-fade-in">
@@ -417,31 +321,25 @@ export const Hero = () => {
                     animate-pulse
                   "
                 />
-                Computer Science Student • Open to Internships
+                Open to Summer 2027 internships & co-ops
               </span>
             </div>
 
             {/* Headline */}
-            <div className="space-y-4">
+            <div className="space-y-2">
+              <p className="text-base font-semibold text-white/90 sm:text-lg">Hi, I&apos;m Vishu Sohi.</p>
               <h1
                 className="
                   animate-fade-in
                   animation-delay-100
-                  text-[clamp(2.1rem,5vw,4.5rem)]
+                  text-[clamp(2rem,3.7vw,3.7rem)]
                   font-bold leading-[1.06]
                   tracking-tight
                 "
               >
-                Crafting{" "}
-                <span className="text-[#20B2A6] glow-text">
-                  digital
-                </span>
-                <br />
-                experiences with
-                <br />
-                <span className="font-serif italic font-normal text-white">
-                  precision.
-                </span>
+                I build{" "}
+                <span className="text-[#20B2A6]">software, data pipelines</span>
+                {" "}and practical AI solutions.
               </h1>
 
               <p
@@ -451,15 +349,20 @@ export const Hero = () => {
                   text-white/75
                   animate-fade-in
                   animation-delay-200
-                  sm:text-base xl:text-lg
+                  sm:text-base
                 "
               >
-                Hi, I'm Vishu Sohi — a Computer Science
-                student passionate about software development,
-                data analytics, and machine learning.
-                I enjoy transforming complex problems into
-                practical solutions through technology.
+                Applied Computer Science student at Acadia University · Nova Scotia, Canada.
               </p>
+            </div>
+
+            <p className="max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+              My approach: understand the business problem, design the solution, build and test it, then automate and deploy it. I turn raw data into useful insights and working applications.
+            </p>
+            <div className="flex flex-wrap gap-1.5" aria-label="Core technical skills">
+              {coreSkills.map((skill) => (
+                <span key={skill} className="rounded-full border border-[#20B2A6]/25 bg-[#20B2A6]/10 px-2.5 py-1 text-xs font-medium text-[#58d0c4]">{skill}</span>
+              ))}
             </div>
 
             {/* ======================================
@@ -474,9 +377,9 @@ export const Hero = () => {
                 animation-delay-300
               "
             >
-              {/* CONTACT BUTTON */}
+              {/* PROJECTS BUTTON */}
               <a
-                href="#contact"
+                href="#projects"
                 className="
                   group inline-flex min-h-12
                   items-center justify-center
@@ -497,7 +400,7 @@ export const Hero = () => {
                   sm:text-base
                 "
               >
-                Contact Me
+                View Projects
 
                 <ArrowRight
                   className="
@@ -587,7 +490,7 @@ export const Hero = () => {
               "
             >
               <span className="text-sm text-white/60">
-                Follow me:
+                Connect:
               </span>
 
               {socialLinks.map((social) => {
@@ -619,6 +522,7 @@ export const Hero = () => {
                   </a>
                 );
               })}
+              <a href="#contact" className="rounded-lg px-2 py-2 text-sm font-semibold text-[#58d0c4] hover:text-white focus-visible:outline-2 focus-visible:outline-[#20B2A6]">Contact Me <span aria-hidden="true">↗</span></a>
             </div>
 
           </div>
@@ -641,7 +545,7 @@ export const Hero = () => {
                 max-w-[280px]
                 sm:max-w-[350px]
                 lg:max-w-[350px]
-                xl:max-w-[410px]
+                xl:max-w-[360px]
               "
             >
               {/* Background Glow */}
@@ -693,7 +597,7 @@ export const Hero = () => {
                       rounded-2xl object-cover
                       object-[center_25%]
                       sm:h-[310px]
-                      lg:h-[min(46svh,410px)]
+                      lg:h-[min(37svh,330px)]
                       transition-transform duration-500
                       group-hover:scale-105
                     "
@@ -751,7 +655,7 @@ export const Hero = () => {
                       animate-pulse
                     "
                   />
-                  Open to Opportunities
+                  Summer 2027
                 </div>
 
                 {/* STUDENT BADGE */}
@@ -782,10 +686,10 @@ export const Hero = () => {
         </div>
 
         {/* ======================================
-            SLOW SKILLS MARQUEE
+            SELECTED PROJECT EVIDENCE
         ====================================== */}
 
-        <SkillsMarquee />
+        <ProjectHighlights />
 
       </div>
 
