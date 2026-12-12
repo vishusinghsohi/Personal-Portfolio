@@ -105,9 +105,9 @@ const projects = [
         "label": "Regression Tests Passed"
       }
     ],
-    "github": "",
+    "github": "https://github.com/vishusinghsohi/nyc-taxi-data-pipeline",
     "live": "",
-    "privateRepo": true
+    "privateRepo": false
   },
   {
     "id": 7,
