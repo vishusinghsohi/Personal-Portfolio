@@ -113,7 +113,7 @@ export const Navbar = () => {
             hover:scale-105
           "
         >
-          VS<span className="text-[#20B2A6]">.</span>
+          VV<span className="text-[#20B2A6]">.</span>
         </a>
 
         {/* Three-line Hamburger Button */}

@@ -327,7 +327,7 @@ export const Hero = () => {
 
             {/* Headline */}
             <div className="space-y-2">
-              <p className="text-base font-semibold text-white/90 sm:text-lg">Hi, I&apos;m Vishu Sohi.</p>
+              <p className="text-base font-semibold text-white/90 sm:text-lg">Hi, I&apos;m Vishu Vishu.</p>
               <h1
                 className="
                   animate-fade-in
@@ -591,7 +591,7 @@ export const Hero = () => {
                 >
                   <img
                     src={PROFILE_IMAGE}
-                    alt="Vishu Sohi"
+                    alt="Vishu Vishu"
                     className="
                       h-[220px] w-full
                       rounded-2xl object-cover
@@ -771,7 +771,7 @@ export const Hero = () => {
             >
               <img
                 src={PROFILE_IMAGE}
-                alt="Enlarged portrait of Vishu Sohi"
+                alt="Enlarged portrait of Vishu Vishu"
                 className="
                   block max-h-[85dvh]
                   max-w-full w-auto

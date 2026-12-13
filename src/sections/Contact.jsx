@@ -729,7 +729,7 @@ export const Contact = () => {
         "
       >
         <p className="text-xs text-white/45 sm:text-sm">
-          © {new Date().getFullYear()} Vishu Sohi.
+          © {new Date().getFullYear()} Vishu Vishu.
           Built with React & Tailwind CSS.
         </p>
       </footer>
