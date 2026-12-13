@@ -14,7 +14,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 // ======================================
 
 const PROFILE_IMAGE = "/profile-photo.jpg";
-const RESUME_PATH = "/Vishu_Sohi_Resume.pdf";
+const RESUME_PATH = "/Vishu_Vishu_Resume.pdf";
 
 // ======================================
 // RECRUITER SNAPSHOT
